@@ -1,0 +1,6 @@
+/build/
+/target/
+/viewer/node_modules/
+/viewer/dist/
+/viewer/src-tauri/target/
+/viewer/src-tauri/gen/

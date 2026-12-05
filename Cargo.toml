@@ -1,0 +1,23 @@
+[package]
+name = "serialport_cli"
+version = "0.2.0"
+edition = "2021"
+description = "Terminal SerialPort & probe-rs Hardware Debugger Assistant"
+
+[dependencies]
+serialport = { version = "4.7", default-features = false }
+probe-rs = { version = "0.27", default-features = false, features = ["builtin-targets"] }
+object = { version = "0.36", default-features = false, features = ["read_core", "elf", "std"] }
+roxmltree = "0.20"
+tungstenite = { version = "0.26", default-features = false, features = ["handshake"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+debug = false
+incremental = false
+panic = "abort"
